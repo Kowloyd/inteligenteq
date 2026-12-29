@@ -1,0 +1,32 @@
+name: Windows build
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake --preset windows-release
+      - name: Build
+        run: cmake --build --preset windows-release --parallel
+      - name: Collect
+        shell: bash
+        run: |
+          mkdir -p out
+          cp -r "build/windows-release/ResonanceHunter_artefacts/Release/VST3/Resonance Hunter.vst3" out/
+          cp "build/windows-release/ResonanceHunter_artefacts/Release/Standalone/Resonance Hunter.exe" out/
+          cp docs/UPUTSTVO.md out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ResonanceHunter-Windows-x64
+          path: out
+          if-no-files-found: error
+      - name: Test
+        run: ctest --preset windows-release --timeout 600

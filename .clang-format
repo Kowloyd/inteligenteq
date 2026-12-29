@@ -1,0 +1,30 @@
+BasedOnStyle: LLVM
+Language: Cpp
+Standard: c++20
+ColumnLimit: 140
+IndentWidth: 4
+AccessModifierOffset: -4
+BreakBeforeBraces: Allman
+SpaceBeforeParens: Custom
+SpaceBeforeParensOptions:
+  AfterControlStatements: true
+  AfterFunctionDeclarationName: true
+  AfterFunctionDefinitionName: true
+  BeforeNonEmptyParentheses: true
+AllowShortFunctionsOnASingleLine: Inline
+AllowShortBlocksOnASingleLine: Empty
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AllowShortCaseLabelsOnASingleLine: true
+AllowShortLambdasOnASingleLine: Inline
+PointerAlignment: Left
+SpaceAfterLogicalNot: true
+AlwaysBreakTemplateDeclarations: Yes
+SortIncludes: Never
+FixNamespaceComments: false
+NamespaceIndentation: None
+Cpp11BracedListStyle: false
+BreakStringLiterals: false
+EmptyLineBeforeAccessModifier: Always
+SeparateDefinitionBlocks: Always
+InsertNewlineAtEOF: true

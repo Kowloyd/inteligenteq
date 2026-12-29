@@ -1,0 +1,31 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": { "major": 3, "minor": 22, "patch": 0 },
+  "configurePresets": [
+    { "name": "base", "hidden": true, "binaryDir": "${sourceDir}/build/${presetName}" },
+    { "name": "macos-release", "inherits": "base", "displayName": "macOS Universal (AU, VST3, Standalone)", "generator": "Xcode",
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Darwin" },
+      "cacheVariables": { "CMAKE_OSX_ARCHITECTURES": "arm64;x86_64", "CMAKE_OSX_DEPLOYMENT_TARGET": "11.0" } },
+    { "name": "windows-release", "inherits": "base", "displayName": "Windows x64 (VST3, Standalone)", "generator": "Visual Studio 17 2022", "architecture": "x64",
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Windows" } },
+    { "name": "linux-release", "inherits": "base", "displayName": "Linux x64 (VST3, Standalone)", "generator": "Ninja",
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Linux" }, "cacheVariables": { "CMAKE_BUILD_TYPE": "Release" } },
+    { "name": "linux-debug", "inherits": "linux-release", "displayName": "Linux x64 Debug", "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" } },
+    { "name": "core-only", "inherits": "base", "displayName": "DSP core and tests without JUCE", "cacheVariables": { "RH_BUILD_PLUGIN": "OFF" } }
+  ],
+  "buildPresets": [
+    { "name": "macos-release", "configurePreset": "macos-release", "configuration": "Release" },
+    { "name": "macos-debug", "configurePreset": "macos-release", "configuration": "Debug" },
+    { "name": "windows-release", "configurePreset": "windows-release", "configuration": "Release" },
+    { "name": "windows-debug", "configurePreset": "windows-release", "configuration": "Debug" },
+    { "name": "linux-release", "configurePreset": "linux-release" },
+    { "name": "linux-debug", "configurePreset": "linux-debug" },
+    { "name": "core-only", "configurePreset": "core-only", "configuration": "Release" }
+  ],
+  "testPresets": [
+    { "name": "macos-release", "configurePreset": "macos-release", "configuration": "Release", "output": { "outputOnFailure": true } },
+    { "name": "windows-release", "configurePreset": "windows-release", "configuration": "Release", "output": { "outputOnFailure": true } },
+    { "name": "linux-release", "configurePreset": "linux-release", "output": { "outputOnFailure": true } },
+    { "name": "core-only", "configurePreset": "core-only", "configuration": "Release", "output": { "outputOnFailure": true } }
+  ]
+}

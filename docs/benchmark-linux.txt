@@ -1,0 +1,23 @@
+== Detection statistics (synthetic, seeded; default settings, High Precision) ==
+steady tone 12-26 dB above local spectrum: 44/60 detected (false negative rate 26.7%), mean frequency error 0.20 cents, mean time to engage 942 ms
+  by prominence: 12-17 dB 10/22, 17-21 dB 16/20, 21-26 dB 18/18
+pink noise, no resonance: 0.00 false engagements per minute
+random 3-voice music, no resonance: 0.1% of partials cut by more than 1.5 dB, deepest -4.7 dB
+
+== Tracking error (0.6 octave sine sweep around 1.2 kHz) ==
+LFO 0.1 Hz, Low Latency  : on target 100%, mean error 6.2 cents
+LFO 0.1 Hz, High Precision: on target 100%, mean error 5.6 cents
+LFO 0.2 Hz, Low Latency  : on target 100%, mean error 10.5 cents
+LFO 0.2 Hz, High Precision: on target 100%, mean error 17.3 cents
+LFO 0.4 Hz, Low Latency  : on target 100%, mean error 29.5 cents
+LFO 0.4 Hz, High Precision: on target 93%, mean error 57.6 cents
+
+== CPU: share of one core, stereo, 32 dynamic filters active ==
+48 kHz: audio thread 4.73%, analysis thread 8.70%
+96 kHz: audio thread 10.48%, analysis thread 21.98%
+192 kHz: audio thread 21.05%, analysis thread 13.10%
+
+== Long run: 600 s of audio, automatic mode ==
+finite output: yes, peak -10.69 dBFS, 480 Hz reduced by 9.00 dB at the end, 13x real time
+
+Reported plugin latency: 0 samples

@@ -1,0 +1,42 @@
+name: macOS and Linux build
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-14, preset: macos-release }
+          - { os: ubuntu-24.04, preset: linux-release }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Linux packages
+        if: runner.os == 'Linux'
+        run: >
+          sudo apt-get update && sudo apt-get install -y ninja-build libasound2-dev libfreetype-dev libfontconfig1-dev libx11-dev
+          libxext-dev libxrandr-dev libxinerama-dev libxcursor-dev libgl1-mesa-dev xvfb openbox
+      - run: cmake --preset ${{ matrix.preset }}
+      - run: cmake --build --preset ${{ matrix.preset }} --parallel
+      - name: Tests (macOS)
+        if: runner.os != 'Linux'
+        run: ctest --preset ${{ matrix.preset }}
+      - name: Tests (Linux)
+        if: runner.os == 'Linux'
+        run: xvfb-run -a bash -c "openbox & sleep 2; ctest --preset linux-release"
+      - name: Validate Audio Unit
+        if: runner.os == 'macOS'
+        run: |
+          mkdir -p ~/Library/Audio/Plug-Ins/Components
+          ditto "build/macos-release/ResonanceHunter_artefacts/Release/AU/Resonance Hunter.component" ~/Library/Audio/Plug-Ins/Components/"Resonance Hunter.component"
+          killall -9 AudioComponentRegistrar || true
+          auval -v aufx Rhn1 Rhnt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ResonanceHunter-${{ matrix.preset }}
+          path: |
+            build/${{ matrix.preset }}/ResonanceHunter_artefacts/Release
+            !build/${{ matrix.preset }}/ResonanceHunter_artefacts/Release/*.a
+            !build/${{ matrix.preset }}/ResonanceHunter_artefacts/Release/*.lib
