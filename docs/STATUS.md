@@ -9,7 +9,8 @@ Verified on 2026-12-29, Linux x64, GCC 13.3, JUCE 8.0.15, in a virtual machine w
 | VST3 builds and loads | Verified on Linux in the bundled JUCE-based test host. No commercial DAW tried. |
 | Standalone | Linux build starts. Sound through a device not tested. |
 | AU in Logic Pro | **Pending.** Configured, never compiled; needs a Mac. |
-| Windows and macOS builds | **Pending.** Presets, scripts and CI provided; see the Actions tab for the current result. |
+| Windows x64 | Compiled with Visual Studio 2022 on GitHub Actions; all four test suites pass there, including loading the VST3. Not tried in a DAW or on a physical PC. |
+| macOS build | **Pending.** Presets, scripts and CI provided, never run. |
 | 32 filters, automatic / manual / hybrid | Verified by automated tests |
 | Detection on real audio | **Pending.** All tests use synthetic signals. |
 | Tracking, fundamental protection, memory, presets, automation | Verified by automated tests |
